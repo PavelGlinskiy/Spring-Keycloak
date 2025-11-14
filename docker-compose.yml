@@ -10,6 +10,8 @@ services:
     command: start-dev
     ports:
       - "8080:8080"
+    networks:
+      - app-network
 
   spring-app:
     build: .
@@ -18,5 +20,14 @@ services:
       - "8081:8081"
     environment:
       SPRING_PROFILES_ACTIVE: dev
+      KEYCLOAK_AUTH_SERVER_URL: http://keycloak:8080
+      KEYCLOAK_REALM: DemoRealm
+      KEYCLOAK_CLIENT: spring-app
     depends_on:
       - keycloak
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
